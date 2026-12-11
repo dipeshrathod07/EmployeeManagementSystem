@@ -1,0 +1,84 @@
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Employee Management</h2>
+
+        <a asp-controller="Employee" asp-action="Create" class="btn btn-primary">
+            Add Employee
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Employee List</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                <div style="max-width: 420px; width: 100%;">
+                    <input type="text" id="employeeSearch" class="form-control"
+                           placeholder="Search by employee name or email..." maxlength="150" autocomplete="off" />
+                </div>
+
+                <button type="button" id="clearEmployeeSearch" class="btn btn-outline-secondary">
+                    Clear Search
+                </button>
+
+                <span class="text-muted small">10 employees per page</span>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Employee Name</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Joining Date</th>
+                            <th>Status</th>
+                            <th style="min-width: 190px;">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeTableBody">
+                        <tr>
+                            <td colspan="9" class="text-center">
+                                Loading employees...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+
+                <div id="employeePaginationInfo" class="text-muted small"></div>
+
+                <nav aria-label="Employee pagination">
+                    <ul class="pagination mb-0" id="employeePagination"></ul>
+                </nav>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/Employee/Index.js" asp-append-version="true"></script>
+}
